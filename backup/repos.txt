@@ -1,0 +1,5 @@
+# Repositories the nightly backup covers (one per line; ~ means your home folder).
+# Each must already have a GitHub remote called origin. Side copies (worktrees) of each are found automatically.
+~/Dev/projects/whym
+~/Dev/projects/ila-app
+~/Dev/dotfiles
