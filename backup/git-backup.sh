@@ -14,6 +14,7 @@
 #   backup/git-backup.sh            run now (the LaunchAgent runs it nightly)
 #   backup/git-backup.sh --dry-run  say what would be pushed, push nothing
 # Log: ~/Library/Logs/git-backup/<date>.log; summary: ~/Library/Logs/git-backup/last.txt
+# Then it runs not-uploaded.py: what has gone more than 7 days without a real upload (report not-uploaded.txt; Monday notification).
 set -u
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -84,6 +85,9 @@ done < "$HERE/repos.txt"
 # the snapshot loop runs in a subshell, so read its results back from the log
 SNAP_FAILS=$(sed -n '/=== backup start/h; /=== backup start/!H; ${g;p;}' "$LOG" | grep -c '^[0-9:]* FAIL')
 [ "$SNAP_FAILS" -gt "$FAILS" ] && FAILS=$SNAP_FAILS
+# the weekly nudge: what has sat on this Mac for over 7 days without a real upload (a Mac notification on Mondays)
+NOTIFY=""; [ "$(date +%u)" = 1 ] && [ $DRY = 0 ] && NOTIFY=--notify
+/usr/bin/python3 "$HERE/not-uploaded.py" $NOTIFY >> "$LOG" 2>&1 || log "not-uploaded report failed"
 log "=== backup end: $([ $FAILS = 0 ] && echo ok || echo "$FAILS failure(s)")"
 sed -n '/=== backup start/h; /=== backup start/!H; ${g;p;}' "$LOG" > "$LOGDIR/last.txt"
 if [ $FAILS -gt 0 ] && [ $DRY = 0 ]; then

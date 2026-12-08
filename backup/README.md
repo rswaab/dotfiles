@@ -11,6 +11,17 @@ Each repository's backup goes to its own GitHub repository, under `refs/backup/<
 
 These aren't branches. They don't appear in GitHub's branch list, Vercel never builds from them, and a repository's own pre-push checks are skipped for them.
 
+## The weekly nudge
+
+After each backup, `not-uploaded.py` lists what has gone more than 7 days without a **real** upload. A backup doesn't count.
+- **Where:** the list is in `~/Library/Logs/git-backup/not-uploaded.txt`. On Mondays a Mac notification gives the count.
+- **What it checks:** every Git repository directly under `~/Dev/projects`, plus `repos.txt`. It lists:
+  - repositories with no GitHub remote;
+  - branches whose oldest commit not on GitHub is over a week old;
+  - working copies whose oldest unsaved change is over a week old.
+
+The goal is an empty list. Run `~/Dev/dotfiles/backup/not-uploaded.py` any time to see it now.
+
 ## Never uploaded
 
 - **Files Git ignores.**
