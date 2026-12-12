@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Required parameters:
 # @raycast.schemaVersion 1
-# @raycast.title Window - Stretch 2 Screens (Left + Center)
+# @raycast.title Window - Stretch 2 Screens (Center + Right)
 # @raycast.mode silent
 # @raycast.packageName Window Tools
 
@@ -33,7 +33,7 @@ tell application "System Events"
     tell application process frontApp
         if (count of windows) > 0 then
             set mainWin to my getLargestWindow(frontApp)
-            set position of mainWin to {-1920, 0}
+            set position of mainWin to {0, 0}
             set size of mainWin to {3840, 1080}
         else
             display dialog "No window found for " & frontApp & "."

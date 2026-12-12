@@ -21,3 +21,6 @@ eval "$(direnv hook zsh)"
 # Substrate
 export SUBSTRATE_ENGINE_PATH="/Users/swaabi/.substrate/engine"
 export SUBSTRATE_PATH="/Users/swaabi/Dev/sandbox/substrate"
+
+# Hermes Agent — ensure ~/.local/bin is on PATH
+export PATH="$HOME/.local/bin:$PATH"

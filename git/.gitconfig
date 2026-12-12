@@ -12,3 +12,5 @@
 	editor = cursor --wait
 [credential]
 	helper = osxkeychain
+[coderabbit]
+	machineId = cli/3411251ca8b5489981a90848b5e2e17b
